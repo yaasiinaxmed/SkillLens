@@ -72,9 +72,21 @@ try {
     ["Edge", "SkillLens.zip"],
     ["Brave", "SkillLens.zip"],
     ["Firefox", "SkillLens-Firefox.zip"],
-    ["Safari", "SkillLens-Safari.zip"],
+    ["Opera", "SkillLens.zip"],
   ]) {
-    await page.locator("#browser").selectOption({ label: browserName });
+    const tab = page.getByRole("tab", { name: browserName });
+    await tab.click();
+    assert.equal(await tab.getAttribute("aria-selected"), "true");
+    assert.equal(await page.getByRole("tab").count(), 5);
+    assert(await tab.locator("img").evaluate((img) => img.naturalWidth > 0));
+    await page
+      .getByRole("link", { name: "Download for " + browserName })
+      .waitFor();
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
     await page.locator('[download][href="/' + file + '"]').waitFor();
     const [dl] = await Promise.all([
       page.waitForEvent("download"),

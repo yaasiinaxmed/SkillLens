@@ -500,20 +500,59 @@ footer {
   padding: 24px;
   min-width: 0;
 }
-.installer label {
-  font-size: 14px;
-  color: #ccc;
+
+.browser-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 24px;
 }
-.installer select {
-  display: block;
-  width: 100%;
-  font: 500 16px Inter;
+.browser-tabs button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #aaa;
+  padding: 12px 0;
+  border-radius: 12px;
+  font: 500 13px Inter;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.browser-tabs button:hover {
+  background: #232323;
   color: #eee;
-  background: #242424;
-  border: 1px solid #414141;
-  border-radius: 10px;
-  padding: 12px;
-  margin: 8px 0 20px;
+}
+.browser-tabs button[aria-selected="true"] {
+  background: #303030;
+  color: #fff;
+  border-color: #555;
+}
+.browser-tabs button:focus-visible {
+  outline: 2px solid #eee;
+}
+.browser-tabs img {
+  object-fit: contain;
+}
+@media (max-width: 540px) {
+  .installer {
+    padding: 16px 12px;
+  }
+  .browser-tabs {
+    gap: 2px;
+  }
+  .browser-tabs button {
+    font-size: clamp(10px, 3vw, 13px);
+    letter-spacing: -0.03em;
+  }
+  .browser-tabs img {
+    width: 23px;
+    height: 23px;
+  }
 }
 .installer p {
   overflow-wrap: anywhere;
@@ -525,4 +564,8 @@ footer {
   height: auto;
   padding: 12px;
 }
-.tag svg{width:16px;height:16px;flex:none}
+.tag svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}

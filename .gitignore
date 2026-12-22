@@ -15,4 +15,3 @@ next-env.d.ts
 coverage/
 !release/SkillLens.zip
 !release/SkillLens-Firefox.zip
-!release/SkillLens-Safari.zip

@@ -4,9 +4,9 @@ Capture a website or a single component in a desktop browser and export a design
 
 ## Install SkillLens
 
-[Chromium ZIP](https://raw.githubusercontent.com/yaasiinaxmed/SkillLens/main/release/SkillLens.zip) · [Firefox ZIP](https://raw.githubusercontent.com/yaasiinaxmed/SkillLens/main/release/SkillLens-Firefox.zip) · [Safari ZIP](https://raw.githubusercontent.com/yaasiinaxmed/SkillLens/main/release/SkillLens-Safari.zip)
+[Chrome, Edge, Brave and Opera ZIP](https://raw.githubusercontent.com/yaasiinaxmed/SkillLens/main/release/SkillLens.zip) · [Firefox ZIP](https://raw.githubusercontent.com/yaasiinaxmed/SkillLens/main/release/SkillLens-Firefox.zip)
 
-Follow the [browser installation guide](release/README.md). Chrome, Edge, Brave, Opera and Vivaldi use the Chromium package. Firefox and Safari on macOS use separate temporary builds.
+Follow the [browser installation guide](release/README.md). Chrome, Edge, Brave and Opera share one package. Firefox uses a separate temporary build.
 
 ## Run locally for development
 
@@ -22,12 +22,12 @@ Visit http://127.0.0.1:3000 for the landing page. To install the extension, open
 ## Project layout
 
 - **extension/** contains the Manifest V3 browser extension built with React, Vite and TypeScript. See the [capture guide](extension/README.md).
-- **landing/** contains the Next.js App Router site and TypeScript components. Cal Sans and Inter are served locally with their licenses. Tool icons are from Simple Icons and belong to their respective brands.
+- **landing/** contains the Next.js App Router site and TypeScript components. Cal Sans and Inter are served locally with their licenses. Browser logos are from [Browser Logos](https://github.com/alrra/browser-logos). Tool icons are from Simple Icons and belong to their respective brands.
 - **package-extension.mjs** packages the extension build for the landing page. Use the root scripts to generate the download before serving the site.
 
 ## Build and test
 
-- `npm run extension` refreshes the unpacked build, the website downloads and all three ZIPs under `release/`. Reload SkillLens in a desktop browser after rebuilding.
+- `npm run extension` refreshes the unpacked build, the website downloads and both ZIPs under `release/`. Reload SkillLens in a desktop browser after rebuilding.
 - `npm run build` packages the extension and builds the production site. Run `npm start` to serve it locally.
 - `npx playwright install chromium` installs the test browser. Then run `npm test` to build both workspaces and test them in Chromium. Tests use a temporary extension profile and a local production server.
 - `npm audit` checks locked dependencies against published advisories.

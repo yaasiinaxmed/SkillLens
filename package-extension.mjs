@@ -43,7 +43,6 @@ const firefox = {
 for (const [name, manifest] of Object.entries({
   "SkillLens.zip": chromium,
   "SkillLens-Firefox.zip": firefox,
-  "SkillLens-Safari.zip": portable,
 })) {
   if (
     manifest.host_permissions ||
