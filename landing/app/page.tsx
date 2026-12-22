@@ -191,6 +191,7 @@ export default function Home() {
           </svg>
           SkillLens
         </a>
+        <a href="/privacy">Privacy Policy</a>
         <a href="https://github.com/yaasiinaxmed/SkillLens">GitHub</a>
         <a href="#top">Back to top ↑</a>
       </footer>

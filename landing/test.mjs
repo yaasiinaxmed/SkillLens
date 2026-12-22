@@ -173,6 +173,27 @@ try {
   assert.equal(res.headers.get("x-frame-options"), "DENY");
   assert(!res.headers.has("x-powered-by"));
   console.log("PASS Next.js, artwork, headers and matching extension download");
+  await page.getByRole("link", { name: "Privacy Policy" }).click();
+  await page.waitForURL(new URL("/privacy", url).href);
+  assert.equal(await page.title(), "SkillLens Extension Privacy Policy");
+  assert.equal(
+    await page.locator('link[rel="canonical"]').getAttribute("href"),
+    "https://skilllens.yasinahmed.xyz/privacy",
+  );
+  assert.match(await page.locator("main").innerText(), /Analyze with OpenAI/);
+  for (const width of [320, 390, 1294]) {
+    await page.setViewportSize({ width, height: 921 });
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+  }
+  await page.getByRole("link", { name: "Back to home" }).click();
+  await page.waitForURL(new URL("/", url).href);
+  console.log(
+    "PASS public privacy policy, canonical URL, layout and navigation",
+  );
   await browser.close();
 } finally {
   server.kill();
