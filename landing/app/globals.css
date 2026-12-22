@@ -517,7 +517,7 @@ footer {
   color: #aaa;
   padding: 12px 0;
   border-radius: 12px;
-  font: 500 13px Inter;
+  font: 400 15px Cal;
   cursor: pointer;
   transition:
     background 0.15s,
@@ -537,6 +537,12 @@ footer {
 }
 .browser-tabs img {
   object-fit: contain;
+  filter: invert(1);
+  opacity: 0.74;
+}
+.browser-tabs button:hover img,
+.browser-tabs button[aria-selected="true"] img {
+  opacity: 1;
 }
 @media (max-width: 540px) {
   .installer {

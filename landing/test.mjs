@@ -78,7 +78,16 @@ try {
     await tab.click();
     assert.equal(await tab.getAttribute("aria-selected"), "true");
     assert.equal(await page.getByRole("tab").count(), 5);
-    assert(await tab.locator("img").evaluate((img) => img.naturalWidth > 0));
+    assert(
+      await tab
+        .locator("img")
+        .evaluate(
+          (img) =>
+            img.naturalWidth > 0 &&
+            getComputedStyle(img).filter ===
+              getComputedStyle(document.querySelector(".logos img")).filter,
+        ),
+    );
     await page
       .getByRole("link", { name: "Download for " + browserName })
       .waitFor();

@@ -22,7 +22,7 @@ Visit http://127.0.0.1:3000 for the landing page. To install the extension, open
 ## Project layout
 
 - **extension/** contains the Manifest V3 browser extension built with React, Vite and TypeScript. See the [capture guide](extension/README.md).
-- **landing/** contains the Next.js App Router site and TypeScript components. Cal Sans and Inter are served locally with their licenses. Browser logos are from [Browser Logos](https://github.com/alrra/browser-logos). Tool icons are from Simple Icons and belong to their respective brands.
+- **landing/** contains the Next.js App Router site and TypeScript components. Cal Sans and Inter are served locally with their licenses. Browser and tool icons are from Simple Icons and belong to their respective brands.
 - **package-extension.mjs** packages the extension build for the landing page. Use the root scripts to generate the download before serving the site.
 
 ## Build and test

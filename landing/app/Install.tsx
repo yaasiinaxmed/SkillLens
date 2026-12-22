@@ -54,7 +54,11 @@ export default function Install() {
               }}
             >
               <img
-                src={"/assets/" + name.toLowerCase() + ".svg"}
+                src={
+                  "/assets/" +
+                  (name === "Chrome" ? "googlechrome" : name.toLowerCase()) +
+                  ".svg"
+                }
                 alt=""
                 width="26"
                 height="26"
