@@ -1,12 +1,54 @@
-# SkillLens
+[![SkillLens — Turn any website into a design skill. The extension offers Scan page and Pick element.](docs/skilllens-cover.png)](https://skilllens.yasinahmed.xyz/)
 
-Capture a website or a single component in a desktop browser and export a design reference for an AI coding agent. The ZIP contains a Markdown skill, CSS variables, JSON measurements and a viewport image.
+<p align="center">
+  <a href="https://github.com/yaasiinaxmed/SkillLens/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/yaasiinaxmed/SkillLens?style=flat-square&amp;color=6554c0" /></a>
+  <a href="https://github.com/yaasiinaxmed/SkillLens/releases"><img alt="GitHub release downloads" src="https://img.shields.io/github/downloads/yaasiinaxmed/SkillLens/total?style=flat-square&amp;color=22865a" /></a>
+  <a href="extension/README.md"><img alt="Manifest V3" src="https://img.shields.io/badge/Manifest-V3-343434?style=flat-square" /></a>
+  <a href="extension/src"><img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white" /></a>
+  <a href="landing/app"><img alt="Next.js" src="https://img.shields.io/badge/Next.js-111111?style=flat-square&amp;logo=nextdotjs&amp;logoColor=white" /></a>
+</p>
 
-## Install SkillLens
+<p align="center">
+  <a href="https://skilllens.yasinahmed.xyz/">Website</a> ·
+  <a href="release/README.md">Installation guide</a> ·
+  <a href="extension/README.md">Capture guide</a> ·
+  <a href="SECURITY.md">Privacy &amp; security</a>
+</p>
 
-[Chrome, Edge, Brave and Opera ZIP](https://raw.githubusercontent.com/yaasiinaxmed/SkillLens/main/release/SkillLens.zip) · [Firefox ZIP](https://raw.githubusercontent.com/yaasiinaxmed/SkillLens/main/release/SkillLens-Firefox.zip)
+## What is SkillLens?
 
-Follow the [browser installation guide](release/README.md). Chrome, Edge, Brave and Opera share one package. Firefox uses a separate temporary build.
+**SkillLens is a desktop browser extension that turns a website’s visual design into a reusable reference for AI coding agents.** Scan a page or pick one component, such as a navigation bar. SkillLens reads its styles and pairs the measurements with a screenshot so your agent can see how the design fits together.
+
+Capture and export run locally. You can use both without an account or API key.
+
+## Install the extension
+
+| Browser | Download | Setup |
+| --- | --- | --- |
+| Chrome, Edge, Brave, Opera | [Download SkillLens.zip](https://github.com/yaasiinaxmed/SkillLens/releases/latest/download/SkillLens.zip) | Unzip the file, enable **Developer mode** in your extensions manager, then choose **Load unpacked**. |
+| Firefox 128+ | [Download Firefox ZIP](https://github.com/yaasiinaxmed/SkillLens/releases/latest/download/SkillLens-Firefox.zip) | Open `about:debugging` → **This Firefox** → **Load Temporary Add-on**. Select the ZIP again after restarting Firefox. |
+
+## From a website to your project
+
+1. **Capture.** Open a website and click the SkillLens toolbar icon. Choose **Scan page** or **Pick element**. Press ↑ to select a parent element.
+2. **Review.** Check the palette, typography, spacing, and screenshot. Save the capture in your local library if you want to revisit it.
+3. **Export.** Choose **Copy skill** for Markdown alone or **Download skill ZIP** for the complete reference.
+4. **Use it.** For Codex, extract the skill folder into `.agents/skills/` in your project. Start a new session and ask Codex to use the skill by name.
+
+For example, after capturing a pricing section, try this prompt.
+
+> Use the captured pricing section as a design reference. Apply its type scale, card spacing, and button styles to our three plans. Keep our copy and brand colors. Check that the cards stack cleanly on mobile.
+
+### Inside the exported ZIP
+
+| File | What your agent gets |
+| --- | --- |
+| `SKILL.md` | Design instructions and component measurements |
+| `tokens.css` and `tokens.json` | Reusable colors, typography, spacing, and other style values |
+| `references/elements.json` | Computed CSS and dimensions for sampled elements |
+| `references/viewport.png` | The visible page or the visible portion of your selection |
+
+Each capture records one viewport. To compare desktop and mobile layouts, capture the page at both widths.
 
 ## Run locally for development
 
