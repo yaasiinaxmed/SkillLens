@@ -1,4 +1,4 @@
-[![SkillLens — Turn any website into a design skill. The extension offers Scan page and Pick element.](docs/skilllens-cover.png)](https://skilllens.yasinahmed.xyz/)
+[![SkillLens — Turn any website into a design skill. The extension offers Scan page and Pick element.](landing/public/skilllens-cover.png)](https://skilllens.yasinahmed.xyz/)
 
 <p align="center">
   <a href="https://github.com/yaasiinaxmed/SkillLens/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/yaasiinaxmed/SkillLens?style=flat-square&amp;color=6554c0" /></a>

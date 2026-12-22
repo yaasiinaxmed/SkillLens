@@ -108,6 +108,26 @@ try {
     );
   }
   assert(await page.locator('link[rel="icon"]').count());
+  const imageUrl = "https://skilllens.yasinahmed.xyz/skilllens-cover.png";
+  for (const selector of [
+    'meta[property="og:image"]',
+    'meta[name="twitter:image"]',
+  ]) {
+    assert.equal(
+      await page.locator(selector).getAttribute("content"),
+      imageUrl,
+    );
+  }
+  assert.equal(
+    await page.locator('meta[name="twitter:card"]').getAttribute("content"),
+    "summary_large_image",
+  );
+  const cover = await fetch(new URL("/skilllens-cover.png", url));
+  assert.equal(cover.headers.get("content-type"), "image/png");
+  assert.deepEqual(
+    Buffer.from(await cover.arrayBuffer()),
+    await readFile("public/skilllens-cover.png"),
+  );
   const res = await fetch(url);
   assert.equal(res.headers.get("x-frame-options"), "DENY");
   assert(!res.headers.has("x-powered-by"));
