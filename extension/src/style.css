@@ -1,0 +1,258 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font:
+    14px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  background: #f8f8fb;
+  color: #201f29;
+}
+header,
+b,
+button,
+summary,
+.row,
+h2,
+.palette {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header {
+  background: white;
+  justify-content: space-between;
+  padding: 15px 16px;
+  border-bottom: 1px solid #e7e5ec;
+}
+header b {
+  font-size: 19px;
+  letter-spacing: -0.7px;
+}
+svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+header b svg {
+  color: #7044ec;
+  width: 26px;
+  height: 26px;
+}
+button,
+input {
+  border-radius: 10px;
+  border: 1px solid #dfdfe7;
+  font: inherit;
+  font-weight: 550;
+  background: white;
+  color: inherit;
+  padding: 10px;
+  justify-content: center;
+  min-width: 0;
+}
+button,
+summary {
+  cursor: pointer;
+}
+button:hover {
+  background: #f0ecff;
+  border-color: #b9abef;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+header button {
+  font-size: 12px;
+  padding: 7px 10px;
+}
+main {
+  padding: 18px;
+  max-width: 620px;
+  margin: auto;
+}
+fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.row {
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+.row button {
+  flex: auto;
+  font-size: 13px;
+}
+.primary {
+  background: #6541df;
+  border-color: #6541df;
+  color: white;
+}
+.primary:hover {
+  background: #522fc9;
+}
+.wide,
+input {
+  width: 100%;
+  margin: 18px 0 6px;
+}
+h1 {
+  font-size: 25px;
+  letter-spacing: -0.9px;
+  margin: 18px 0 4px;
+}
+p,
+small {
+  color: #666678;
+  overflow-wrap: anywhere;
+}
+p {
+  margin: 6px 0 18px;
+}
+small {
+  display: block;
+  font-size: 12px;
+  margin-top: 8px;
+}
+h2 {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+em {
+  margin-left: auto;
+  background: #ede7ff;
+  color: #633cd4;
+  padding: 3px 8px;
+  font: 500 12px system-ui;
+  border-radius: 6px;
+}
+h3 {
+  font-size: 13px;
+  margin: 16px 0 7px;
+}
+.preview {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #ebebf2;
+}
+.palette {
+  gap: 4px;
+}
+.palette button {
+  height: 46px;
+  flex: 1;
+  border-radius: 7px;
+  border-color: #0001;
+}
+.palette button:hover {
+  outline: 2px solid #9574ff;
+}
+.font,
+details {
+  background: white;
+  border-radius: 11px;
+  padding: 12px;
+  border: 1px solid #e5e4ed;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+summary {
+  font-weight: 550;
+  font-size: 13px;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+details[open] summary {
+  margin-bottom: 12px;
+}
+details p,
+pre {
+  white-space: pre-wrap;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+aside {
+  position: sticky;
+  bottom: 10px;
+  padding: 12px;
+  background: #29233b;
+  color: white;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.item img {
+  width: 55px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.row .item {
+  flex: 1;
+  justify-content: start;
+  overflow-wrap: anywhere;
+}
+.art {
+  height: 200px;
+  background:
+    radial-gradient(#d2c6fc 1px, transparent 1px) 0 0/14px 14px,
+    #eeeafd;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.sheet {
+  width: 135px;
+  background: white;
+  padding: 14px;
+  box-shadow: 0 10px 26px #452c9922;
+  transform: rotate(-8deg);
+  border-radius: 10px;
+}
+.sheet i {
+  display: inline-block;
+  background: #6541df;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+.sheet i + i {
+  background: #b79afd;
+}
+.sheet i + i + i {
+  background: #ff996d;
+}
+.sheet strong {
+  display: block;
+  font-size: 48px;
+  letter-spacing: -3px;
+  line-height: 1.2;
+}
+.sheet span {
+  display: block;
+  width: 90%;
+  height: 5px;
+  background: #ddd9ee;
+  border-radius: 3px;
+  margin: 7px 0;
+}
+.sheet span:last-child {
+  width: 55%;
+}
+.art svg {
+  position: absolute;
+  width: 185px;
+  height: 185px;
+  stroke-width: 0.5;
+  color: #714cef;
+}

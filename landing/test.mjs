@@ -1,0 +1,86 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { createRequire } from "node:module";
+import { readFile } from "node:fs/promises";
+const server = spawn(
+  process.execPath,
+  [
+    createRequire(import.meta.url).resolve("next/dist/bin/next"),
+    "start",
+    "-H",
+    "127.0.0.1",
+    "-p",
+    "0",
+  ],
+  { stdio: ["ignore", "pipe", "inherit"] },
+);
+try {
+  const url = await new Promise((resolve, reject) => {
+    const timer = setTimeout(
+      () => reject(Error("Next startup timeout")),
+      15000,
+    );
+    server.stdout.on("data", (chunk) => {
+      const match = String(chunk).match(/http:\/\/127\.0\.0\.1:\d+/);
+      if (match) {
+        clearTimeout(timer);
+        resolve(match[0]);
+      }
+    });
+  });
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM,
+  });
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  page.setDefaultTimeout(4000);
+  page.on("pageerror", console.error);
+  for (const width of [1294, 1024, 820, 390, 320]) {
+    await page.setViewportSize({ width, height: 921 });
+    await page.goto(url);
+    await page.evaluate(() => document.fonts.ready);
+    console.log(
+      width,
+      await page.evaluate(() => [
+        document.body.scrollWidth,
+        document.querySelector("h1").offsetHeight,
+      ]),
+    );
+    assert(
+      await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth <= innerWidth &&
+          [...document.links].every(
+            (l) => !l.hash || document.querySelector(l.hash),
+          ),
+      ),
+    );
+    await page.waitForFunction(
+      () =>
+        document
+          .querySelector("canvas")
+          ?.getContext("2d")
+          .getImageData(10, 10, 1, 1).data[3] === 255,
+    );
+    assert(await page.evaluate(() => document.fonts.check("24px Cal")));
+  }
+  await page.locator("summary").first().click();
+  assert((await page.locator("details").first().getAttribute("open")) !== null);
+  console.log("faq passed");
+  const [dl] = await Promise.all([
+    page.waitForEvent("download"),
+    page.locator("[download]").click(),
+  ]);
+  assert.equal(dl.suggestedFilename(), "SkillLens.zip");
+  assert.deepEqual(
+    await readFile(await dl.path()),
+    await readFile("../SkillLens.zip"),
+  );
+  const res = await fetch(url);
+  assert.equal(res.headers.get("x-frame-options"), "DENY");
+  assert(!res.headers.has("x-powered-by"));
+  console.log("PASS Next.js, artwork, headers and matching extension download");
+  await browser.close();
+} finally {
+  server.kill();
+}
