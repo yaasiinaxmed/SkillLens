@@ -13,7 +13,9 @@ for (const name of await readdir("extension/dist", { recursive: true })) {
 const manifest = JSON.parse(files["manifest.json"]);
 if (manifest.host_permissions || manifest.permissions.includes("<all_urls>"))
   throw Error("Unexpected broad permissions");
-const zip = zipSync(files);
+// Keep the archive stable across builds when the extension is unchanged.
+const zip = zipSync(files, { mtime: new Date(2000, 0, 1) });
+await writeFile("release/SkillLens.zip", zip);
 await writeFile("landing/public/SkillLens.zip", zip);
 await writeFile("SkillLens.zip", zip);
 await cp("extension/dist", "dist", { recursive: true });

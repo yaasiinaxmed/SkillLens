@@ -13,3 +13,4 @@ next-env.d.ts
 *.key
 .npmrc
 coverage/
+!release/SkillLens.zip

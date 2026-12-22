@@ -2,7 +2,13 @@
 
 Capture a website or a single component in Chrome and export a design reference for an AI coding agent. The ZIP contains a Markdown skill, CSS variables, JSON measurements and a viewport image.
 
-## Run locally
+## Install the Chrome extension
+
+[Download SkillLens.zip](https://raw.githubusercontent.com/yaasiinaxmed/SkillLens/main/release/SkillLens.zip) · [Manual installation guide](release/README.md)
+
+Unzip the file, open `chrome://extensions`, enable **Developer mode**, and click **Load unpacked**. Select the extracted folder containing `manifest.json`. No build or server is required.
+
+## Run locally for development
 
 Use Node.js 22.12+ and npm from the repository root.
 
@@ -21,7 +27,7 @@ Visit http://127.0.0.1:3000 for the landing page. To install the extension, open
 
 ## Build and test
 
-- `npm run extension` refreshes the unpacked build and the ZIP. Reload SkillLens in Chrome after rebuilding.
+- `npm run extension` refreshes the unpacked build, the website download and `release/SkillLens.zip`. Reload SkillLens in Chrome after rebuilding.
 - `npm run build` packages the extension and builds the production site. Run `npm start` to serve it locally.
 - `npx playwright install chromium` installs the test browser. Then run `npm test` to build both workspaces and test them in Chromium. Tests use a temporary extension profile and a local production server.
 - `npm audit` checks locked dependencies against published advisories.
