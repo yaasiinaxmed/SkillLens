@@ -11,13 +11,17 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding: 32px;
+  --gutter: 24px;
+  --nav-top: 10px;
+  --nav-height: 64px;
+  --nav-bottom: calc(var(--nav-top) + var(--nav-height));
+  scroll-padding-top: calc(var(--nav-bottom) + 16px);
   color-scheme: dark;
 }
 body {
   margin: 0 auto;
   max-width: 1294px;
-  padding: 10px 24px;
+  padding: var(--nav-bottom) var(--gutter) 10px;
   background: #0f0f0f;
   color: #fafafa;
   font:
@@ -50,12 +54,29 @@ footer {
   justify-content: space-between;
 }
 nav {
-  height: 64px;
-  background: #171717b8;
-  border: 1px solid #282828;
+  position: fixed;
+  top: var(--nav-top);
+  inset-inline: var(--gutter);
+  margin-inline: auto;
+  max-width: 1246px;
+  z-index: 10;
+  height: var(--nav-height);
+  background: rgba(23, 23, 23, 0.72);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 6%);
   border-radius: 18px;
   padding: 0 14px;
-  gap: 5%;
+  gap: clamp(24px, 4vw, 56px);
+  font:
+    400 16px/24px Cal,
+    system-ui,
+    sans-serif;
+  letter-spacing: normal;
+}
+nav :focus-visible {
+  outline: 2px solid #fafafa;
+  outline-offset: 2px;
 }
 .brand {
   font: 26px Cal;
@@ -68,12 +89,31 @@ nav {
 }
 .links {
   margin-right: auto;
-  gap: 32px;
-  font-size: 14px;
-  font-weight: 500;
-  color: #ddd;
+  gap: 4px;
+}
+.links a,
+nav .btn,
+.menu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font:
+    500 14px/21px Cal,
+    system-ui,
+    sans-serif;
+  white-space: nowrap;
+}
+.menu-toggle {
+  display: none;
 }
 .links a:hover,
+.menu-toggle:hover,
+.menu-toggle[aria-expanded="true"] {
+  background: #ffffff12;
+}
 footer > a:hover {
   color: white;
   text-decoration: underline;
@@ -111,9 +151,12 @@ footer > a:hover {
   background: white;
 }
 nav .btn {
-  height: 36px;
-  font-size: 14px;
-  padding: 0 14px;
+  border: 0;
+  padding-top: 1px;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 1px rgb(255 255 255 / 16%),
+    0 1px 2px rgb(0 0 0 / 5%);
 }
 main,
 footer {
@@ -386,8 +429,8 @@ footer {
   padding: 32px 0;
 }
 @media (max-width: 950px) {
-  .links {
-    gap: 16px;
+  .links a {
+    padding-inline: 9px;
   }
   nav {
     gap: 3%;
@@ -407,8 +450,46 @@ footer {
   }
 }
 @media (max-width: 800px) {
+  html {
+    --gutter: 12px;
+  }
+  nav {
+    gap: 6px;
+  }
+  .menu-toggle {
+    display: flex;
+    order: 1;
+    width: 36px;
+    flex: none;
+    padding: 0;
+    color: inherit;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
   .links {
     display: none;
+    position: absolute;
+    inset: calc(100% + 6px) 0 auto;
+    padding: 8px;
+    max-height: calc(100dvh - var(--nav-bottom) - 18px);
+    overflow: auto;
+    background: #171717;
+    box-shadow:
+      inset 0 0 0 1px #ffffff15,
+      0 10px 30px #0006;
+    border-radius: 16px;
+  }
+  .menu-toggle[aria-expanded="true"] + .links {
+    display: block;
+  }
+  .links a {
+    justify-content: flex-start;
+    height: 42px;
+    padding: 0 14px;
+  }
+  nav .brand {
+    margin-right: auto;
   }
   .hero,
   .split {
@@ -424,9 +505,7 @@ footer {
   .intro p {
     width: 100%;
   }
-  body {
-    padding: 10px 12px;
-  }
+
   main {
     padding: 0 8px;
   }
@@ -475,6 +554,20 @@ footer {
   }
 }
 @media (max-width: 370px) {
+  nav {
+    padding-inline: 9px;
+    gap: 4px;
+  }
+  nav .brand {
+    font-size: 19px;
+    gap: 5px;
+  }
+  nav .btn {
+    padding-inline: 8px;
+  }
+  nav .btn svg {
+    display: none;
+  }
   ul {
     grid-template-columns: 1fr;
   }

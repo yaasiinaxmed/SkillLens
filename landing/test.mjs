@@ -35,7 +35,7 @@ try {
   const page = await browser.newPage({ reducedMotion: "reduce" });
   page.setDefaultTimeout(4000);
   page.on("pageerror", console.error);
-  for (const width of [1294, 1024, 820, 390, 320]) {
+  for (const width of [1440, 1294, 1024, 820, 801, 800, 390, 320]) {
     await page.setViewportSize({ width, height: 921 });
     await page.goto(url);
     await page.evaluate(() => document.fonts.ready);
@@ -63,6 +63,47 @@ try {
           .getImageData(10, 10, 1, 1).data[3] === 255,
     );
     assert(await page.evaluate(() => document.fonts.check("24px Cal")));
+    const nav = page.getByRole("navigation");
+    const menu = nav.getByRole("button", { name: "Navigation menu" });
+    assert.equal(await menu.isVisible(), width <= 800);
+    const bounds = await nav.boundingBox();
+    assert.equal(bounds.height, 64);
+    assert.equal(bounds.y, 10);
+    assert.equal(
+      bounds.width,
+      Math.min(1246, width - (width <= 800 ? 24 : 48)),
+    );
+    assert(await nav.evaluate((el) => el.scrollWidth <= el.clientWidth));
+    if (width <= 800) {
+      await menu.focus();
+      await page.keyboard.press("Enter");
+      await page.keyboard.press("Tab");
+      assert(
+        await nav
+          .locator('a[href="#features"]')
+          .evaluate((el) => el === document.activeElement),
+      );
+      await page.keyboard.press("Escape");
+      assert.equal(await menu.getAttribute("aria-expanded"), "false");
+      assert(await menu.evaluate((el) => el === document.activeElement));
+      await menu.click();
+    }
+    await nav.locator('a[href="#tools"]').click();
+    await page.waitForFunction(() => window.scrollY > 0);
+    assert.deepEqual(await nav.boundingBox(), bounds);
+    assert(
+      (await page.locator("#tools").boundingBox()).y >=
+        bounds.y + bounds.height,
+    );
+    if (width <= 800)
+      assert.equal(await menu.getAttribute("aria-expanded"), "false");
+    await nav.locator('a[href="#install"]').click();
+    assert(
+      (await page.locator("#install h2").boundingBox()).y >=
+        bounds.y + bounds.height,
+    );
+    await nav.locator(".brand").click();
+    await page.waitForFunction(() => window.scrollY === 0);
   }
   await page.locator("summary").first().click();
   assert((await page.locator("details").first().getAttribute("open")) !== null);

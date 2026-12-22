@@ -1,3 +1,4 @@
+import Navigation from "./Navigation";
 import Install from "./Install";
 import Artwork from "./Artwork";
 export default function Home() {
@@ -31,26 +32,7 @@ export default function Home() {
           </symbol>
         </defs>
       </svg>
-      <nav>
-        <a className="brand" href="#top">
-          <svg>
-            <use href="#lens" />
-          </svg>
-          SkillLens
-        </a>
-        <div className="links">
-          <a href="#features">Features</a>
-          <a href="#guide">How it works</a>
-          <a href="#tools">Integrations</a>
-          <a href="#faq">FAQ</a>
-        </div>
-        <a className="btn light" href="#install">
-          Get extension{" "}
-          <svg>
-            <use href="#arrow" />
-          </svg>
-        </a>
-      </nav>
+      <Navigation />
       <main>
         <section className="hero">
           <div className="intro">
