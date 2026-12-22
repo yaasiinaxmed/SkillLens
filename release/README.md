@@ -1,14 +1,15 @@
-# Install SkillLens in Chrome
+# SkillLens 1.1 for desktop browsers
 
-[Download SkillLens.zip](https://raw.githubusercontent.com/yaasiinaxmed/SkillLens/main/release/SkillLens.zip)
+Pick one package. These manual builds run locally without Node.js or a website.
 
-This is the compiled extension. No website, Node.js installation or local server is required.
+| Browser | Download | Installation |
+| --- | --- | --- |
+| Chrome, Edge, Brave, Opera, Vivaldi and compatible Chromium browsers | [Chromium ZIP](https://raw.githubusercontent.com/yaasiinaxmed/SkillLens/main/release/SkillLens.zip) | Unzip to a permanent folder. In your browser’s extensions manager, enable Developer mode and select **Load unpacked**. Choose the folder containing `manifest.json`. |
+| Firefox 128+ | [Firefox ZIP](https://raw.githubusercontent.com/yaasiinaxmed/SkillLens/main/release/SkillLens-Firefox.zip) | Open `about:debugging`, select **This Firefox → Load Temporary Add-on** and choose the ZIP. Repeat after restarting Firefox. |
+| Safari on macOS with temporary extension support | [Safari ZIP](https://raw.githubusercontent.com/yaasiinaxmed/SkillLens/main/release/SkillLens-Safari.zip) | In Safari Settings, turn on developer features under Advanced. Go to **Developer → Add Temporary Extension** and select the ZIP. Reinstall after quitting Safari or after 24 hours. |
 
-1. Unzip the download into a permanent folder such as Documents/SkillLens-Chrome.
-2. Open `chrome://extensions` in desktop Chrome and turn on **Developer mode**.
-3. Click **Load unpacked** and select the extracted folder containing `manifest.json`.
-4. Pin SkillLens from the Extensions menu. Open a website and click the SkillLens icon to grant access to that tab.
+Pin SkillLens and click its toolbar icon on a regular website to grant access to that tab. Keep the original window open when using the separate capture window. If you switch sites, click the toolbar icon again. Optional AI analysis requires internet access and your own API key.
 
-Keep the extracted folder in place. To update, replace its contents with the latest ZIP contents and click **Reload** on the SkillLens card in Chrome.
+To update Chromium, replace the contents of the existing installation folder, then select **Reload** in the extensions manager. Firefox and Safari builds are unsigned previews for temporary testing. Mobile browsers are outside this release.
 
-Scanning and exporting work locally. Optional AI analysis requires internet access and your own OpenAI API key.
+[Firefox installation guide](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) · [Safari installation guide](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension)

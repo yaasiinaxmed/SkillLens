@@ -1,14 +1,13 @@
 # SkillLens
 
-## Install in desktop Chrome
-1. Open `chrome://extensions` and enable Developer mode.
-2. Choose **Load unpacked** and select the **dist** folder in Documents/SkillLens. Keep this folder in place.
-3. Pin SkillLens from the extensions menu. On a regular website click the toolbar icon to open the panel and grant temporary page access. Click the icon again when switching to another site.
+## Install
+
+Choose the [package for your desktop browser](../release/README.md). Open the extension from the toolbar on any website you want to capture. SkillLens opens in a sidebar or a separate window depending on your browser.
 
 ## Capture and export
 - **Scan page** samples the first 4,000 DOM elements, including rendered content below the fold. The reference PNG shows the current viewport only, up to 1600 pixels on its longest side.
 - **Pick element** highlights a component. Press ↑ to expand to its parent, click to capture or Esc to cancel. The image is clipped to the visible area. Avoid interactive controls on pages that perform actions on pointer down.
-- **Save** stores the current capture and any generated notes in the extension's local library. Save again after adding notes. Delete old captures if Chrome's storage quota fills.
+- **Save** stores the current capture and any generated notes in the extension's local library. Save again after adding notes. Delete old captures if your browser's storage quota fills.
 - **Download skill ZIP** includes SKILL.md, tokens in CSS and JSON, measured examples and a screenshot. Review the contents before sharing. Unzip the skill folder into your project's .agents/skills/ directory for Codex. Start a new session and ask it to use the exported skill name with your own content. **Copy skill** copies Markdown only.
 
 ## Privacy and limits

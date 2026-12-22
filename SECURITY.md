@@ -1,6 +1,6 @@
 # Security and privacy
 
-SkillLens requests activeTab, scripting, sidePanel and storage. It uses a temporary grant on the site where you click the extension. The packaged manifest has no permanent access to arbitrary sites. The browser test simulates a toolbar grant in a disposable build using a local fixture.
+SkillLens requests activeTab, scripting and storage. Chromium also requests sidePanel. It uses a temporary grant on the site where you click the extension. The packaged manifest has no permanent access to arbitrary sites. The browser test simulates a toolbar grant in a disposable build using a local fixture.
 
 Saved designs contain screenshots. They remain in the local extension library until you delete them or remove the extension. Downloaded files must be removed separately. Avoid capturing private tabs, credentials and customer data.
 

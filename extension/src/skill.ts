@@ -1,3 +1,4 @@
+import { api } from "./api";
 import { zipSync, strToU8 } from "fflate";
 import type { Capture } from "./scan";
 
@@ -97,7 +98,7 @@ export function download(c: Capture) {
 }
 export async function interpret(c: Capture, key: string) {
   if (
-    !(await chrome.permissions.request({
+    !(await api.permissions.request({
       origins: ["https://api.openai.com/*"],
     }))
   )

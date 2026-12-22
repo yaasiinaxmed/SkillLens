@@ -1,13 +1,32 @@
+@font-face {
+  font-family: Cal;
+  src: url(/cal.woff2);
+}
+@font-face {
+  font-family: Inter;
+  src: url(/inter.woff2);
+}
+:root {
+  color-scheme: dark;
+}
+header b,
+h1,
+h2,
+.sheet strong {
+  font-family: Cal, system-ui, sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
 * {
   box-sizing: border-box;
 }
 body {
   font:
-    14px/1.5 -apple-system,
-    BlinkMacSystemFont,
+    14px/1.5 Inter,
+    system-ui,
     sans-serif;
-  background: #f8f8fb;
-  color: #201f29;
+  background: #0f0f0f;
+  color: #fafafa;
 }
 header,
 b,
@@ -21,13 +40,13 @@ h2,
   gap: 8px;
 }
 header {
-  background: white;
+  background: #191919;
   justify-content: space-between;
   padding: 15px 16px;
-  border-bottom: 1px solid #e7e5ec;
+  border-bottom: 1px solid #282828;
 }
 header b {
-  font-size: 19px;
+  font-size: 22px;
   letter-spacing: -0.7px;
 }
 svg {
@@ -35,18 +54,13 @@ svg {
   height: 17px;
   flex: none;
 }
-header b svg {
-  color: #7044ec;
-  width: 26px;
-  height: 26px;
-}
 button,
 input {
   border-radius: 10px;
-  border: 1px solid #dfdfe7;
+  border: 1px solid #383838;
   font: inherit;
   font-weight: 550;
-  background: white;
+  background: #191919;
   color: inherit;
   padding: 10px;
   justify-content: center;
@@ -57,8 +71,8 @@ summary {
   cursor: pointer;
 }
 button:hover {
-  background: #f0ecff;
-  border-color: #b9abef;
+  background: #252525;
+  border-color: #555;
 }
 button:disabled {
   opacity: 0.5;
@@ -88,12 +102,12 @@ fieldset {
   font-size: 13px;
 }
 .primary {
-  background: #6541df;
-  border-color: #6541df;
-  color: white;
+  background: #e7e7e7;
+  border-color: #e7e7e7;
+  color: #121212;
 }
 .primary:hover {
-  background: #522fc9;
+  background: #fff;
 }
 .wide,
 input {
@@ -101,13 +115,13 @@ input {
   margin: 18px 0 6px;
 }
 h1 {
-  font-size: 25px;
+  font-size: 30px;
   letter-spacing: -0.9px;
   margin: 18px 0 4px;
 }
 p,
 small {
-  color: #666678;
+  color: #ababaf;
   overflow-wrap: anywhere;
 }
 p {
@@ -124,8 +138,8 @@ h2 {
 }
 em {
   margin-left: auto;
-  background: #ede7ff;
-  color: #633cd4;
+  background: #292929;
+  color: #dedede;
   padding: 3px 8px;
   font: 500 12px system-ui;
   border-radius: 6px;
@@ -140,7 +154,7 @@ h3 {
   max-height: 240px;
   object-fit: contain;
   border-radius: 10px;
-  background: #ebebf2;
+  background: #181818;
 }
 .palette {
   gap: 4px;
@@ -152,14 +166,14 @@ h3 {
   border-color: #0001;
 }
 .palette button:hover {
-  outline: 2px solid #9574ff;
+  outline: 2px solid #fff;
 }
 .font,
 details {
-  background: white;
+  background: #191919;
   border-radius: 11px;
   padding: 12px;
-  border: 1px solid #e5e4ed;
+  border: 1px solid #282828;
   margin-bottom: 8px;
   overflow-wrap: anywhere;
 }
@@ -183,7 +197,7 @@ aside {
   position: sticky;
   bottom: 10px;
   padding: 12px;
-  background: #29233b;
+  background: #333;
   color: white;
   border-radius: 10px;
   overflow-wrap: anywhere;
@@ -202,8 +216,8 @@ aside {
 .art {
   height: 200px;
   background:
-    radial-gradient(#d2c6fc 1px, transparent 1px) 0 0/14px 14px,
-    #eeeafd;
+    radial-gradient(#333 1px, transparent 1px) 0 0/14px 14px,
+    #171717;
   display: grid;
   place-items: center;
   border-radius: 16px;
@@ -211,38 +225,39 @@ aside {
   overflow: hidden;
 }
 .sheet {
+  color: #191919;
   width: 135px;
-  background: white;
+  background: #e8e4d9;
   padding: 14px;
-  box-shadow: 0 10px 26px #452c9922;
+  box-shadow: 0 10px 26px #0008;
   transform: rotate(-8deg);
   border-radius: 10px;
 }
 .sheet i {
   display: inline-block;
-  background: #6541df;
+  background: #181818;
   width: 14px;
   height: 14px;
   border-radius: 50%;
   margin-right: 5px;
 }
 .sheet i + i {
-  background: #b79afd;
+  background: #ff8543;
 }
 .sheet i + i + i {
-  background: #ff996d;
+  background: #4348f5;
 }
 .sheet strong {
   display: block;
   font-size: 48px;
-  letter-spacing: -3px;
+  letter-spacing: 0;
   line-height: 1.2;
 }
 .sheet span {
   display: block;
   width: 90%;
   height: 5px;
-  background: #ddd9ee;
+  background: #c2bfb7;
   border-radius: 3px;
   margin: 7px 0;
 }
@@ -254,5 +269,5 @@ aside {
   width: 185px;
   height: 185px;
   stroke-width: 0.5;
-  color: #714cef;
+  color: #eee;
 }

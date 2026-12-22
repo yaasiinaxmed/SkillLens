@@ -180,6 +180,7 @@ export async function scan(pick: boolean) {
     ]),
   );
   return {
+    started: performance.timeOrigin,
     host: location.hostname,
     scope: pick ? root.localName : "page",
     total,

@@ -1,3 +1,4 @@
+import Install from "./Install";
 import Artwork from "./Artwork";
 export default function Home() {
   return (
@@ -54,8 +55,10 @@ export default function Home() {
         <section className="hero">
           <div className="intro">
             <span className="tag">
-              <img src="/assets/googlechrome.svg" alt="" />
-              Chrome extension
+              <svg>
+                <use href="#lens" />
+              </svg>{" "}
+              Desktop browser extension
             </span>
             <h1>
               Turn any website
@@ -152,8 +155,8 @@ export default function Home() {
           <div>
             <h3>01 &nbsp; Open a site you like</h3>
             <p>
-              Click SkillLens in the Chrome toolbar to open the side panel on
-              the current tab.
+              Click SkillLens in your browser toolbar to open the sidebar or
+              capture window for the current tab.
             </p>
             <h3>02 &nbsp; Choose what to capture</h3>
             <p>
@@ -197,21 +200,7 @@ export default function Home() {
             </details>
           </div>
         </section>
-        <section className="block" id="install">
-          <span className="tag">Chrome · v1.0</span>
-          <h2>Install SkillLens</h2>
-          <p>
-            Download and unzip the extension. Open
-            <code>chrome://extensions</code>, enable Developer mode, then choose
-            <b>Load unpacked</b> and select the unzipped folder.
-          </p>
-          <a className="btn light" download href="/SkillLens.zip">
-            Download extension ZIP{" "}
-            <svg>
-              <use href="#arrow" />
-            </svg>
-          </a>
-        </section>
+        <Install />
       </main>
       <footer>
         <a className="brand" href="#top">

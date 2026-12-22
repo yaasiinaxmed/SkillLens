@@ -1,7 +1,7 @@
+import { api } from "./api";
 import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  ScanLine,
   Library,
   Scan,
   MousePointer2,
@@ -19,34 +19,41 @@ import { skill, download, interpret } from "./skill";
 import "./style.css";
 
 async function capture(pick: boolean): Promise<Capture> {
+  const source = new URLSearchParams(location.search).get("source");
+  const windowFilter =
+    source === null ? { currentWindow: true } : { windowId: Number(source) };
   const active = async () =>
-    (await chrome.tabs.query({ active: true, currentWindow: true }))[0];
+    (await api.tabs.query({ active: true, ...windowFilter }))[0];
   const tab = await active();
   if (!tab?.url || !/^https?:/.test(tab.url))
     throw Error(
       "Open a website and click the SkillLens toolbar icon on that tab first.",
     );
-  const [{ result, documentId }] = await chrome.scripting.executeScript({
+  const [{ result, documentId }] = await api.scripting.executeScript({
     target: { tabId: tab.id! },
     func: scan,
     args: [pick],
   });
   if (!result) throw Error("Selection cancelled or unavailable.");
-  if ((await active()).id !== tab.id)
+  if ((await active())?.id !== tab.id)
     throw Error("Tab changed. Capture again.");
   const img = new Image();
-  img.src = await chrome.tabs.captureVisibleTab(tab.windowId, {
+  img.src = await api.tabs.captureVisibleTab(tab.windowId, {
     format: "png",
   });
   await img.decode();
-  if ((await active()).id !== tab.id)
+  if ((await active())?.id !== tab.id)
     throw Error("Tab changed. Capture again.");
   // A navigation can keep the same tab ID. Discard a capture from a different document.
-  const [current] = await chrome.scripting.executeScript({
-    target: { tabId: tab.id!, documentIds: [documentId] },
-    func: () => true,
+  const [current] = await api.scripting.executeScript({
+    target: { tabId: tab.id! },
+    func: () => performance.timeOrigin,
   });
-  if (!current?.result) throw Error("Page changed. Capture again.");
+  if (
+    current?.result !== result.started ||
+    (documentId && current.documentId !== documentId)
+  )
+    throw Error("Page changed. Capture again.");
   const { width, height } = result.viewport;
   const { x, y, right, bottom } = result.crop || {
     x: 0,
@@ -88,7 +95,7 @@ function App() {
     [key, change] = useState(""),
     [saved, msg] = useState("");
   useEffect(() => {
-    chrome.storage.local
+    api.storage.local
       .get("items")
       .then((v) => list((v.items as Capture[]) || []));
   }, []);
@@ -115,12 +122,17 @@ function App() {
         : "Reading page styles…",
       async () => {
         set(await capture(pick));
+        if (location.search.includes("source=")) {
+          const win = await api.windows.getCurrent();
+          if (win.id !== undefined)
+            await api.windows.update(win.id, { focused: true }).catch(() => {});
+        }
         show(false);
       },
     );
   }
   async function persist(next: Capture[]) {
-    await chrome.storage.local.set({ items: next });
+    await api.storage.local.set({ items: next });
     list(next);
   }
   const palette = [
@@ -134,7 +146,7 @@ function App() {
     <>
       <header>
         <b>
-          <ScanLine />
+          <img src="/icon48.png" alt="" width="30" height="30" />
           SkillLens
         </b>
         <button

@@ -10,8 +10,15 @@ await cp("dist", dir, { recursive: true });
 const path = join(dir, "manifest.json");
 const manifest = JSON.parse(await readFile(path, "utf8"));
 assert(!manifest.host_permissions);
-assert.deepEqual(manifest.optional_host_permissions, ["https://api.openai.com/*"]);
-assert.deepEqual(manifest.permissions, ["sidePanel", "activeTab", "scripting", "storage"]);
+assert.deepEqual(manifest.optional_host_permissions, [
+  "https://api.openai.com/*",
+]);
+assert.deepEqual(manifest.permissions, [
+  "sidePanel",
+  "activeTab",
+  "scripting",
+  "storage",
+]);
 manifest.host_permissions = ["<all_urls>"];
 await writeFile(path, JSON.stringify(manifest));
 const ctx = await chromium.launchPersistentContext("", {
@@ -70,7 +77,24 @@ try {
     await click("Library (1)");
     await click("Delete saved design");
     await panel.getByText("Save a capture to reuse it here.").waitFor();
-    console.log("PASS scan, ZIP, save/reopen/delete, picker and crop");
+    const popupReady = ctx.waitForEvent("page");
+    await worker.evaluate(async () => {
+      const [tab] = await chrome.tabs.query({
+        active: true,
+        currentWindow: true,
+      });
+      await chrome.windows.create({
+        type: "popup",
+        url: chrome.runtime.getURL("index.html?source=" + tab.windowId),
+      });
+    });
+    const popup = await popupReady;
+    await popup.getByRole("button", { name: "Scan page" }).click();
+    await popup.locator(".preview").waitFor();
+    await popup.close();
+    console.log(
+      "PASS standalone window, scan, ZIP, save/reopen/delete, picker and crop",
+    );
   } catch (error) {
     console.log(await panel.locator("body").innerText());
     throw error;

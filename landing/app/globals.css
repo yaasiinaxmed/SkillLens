@@ -493,3 +493,36 @@ footer {
     transition: none !important;
   }
 }
+.installer {
+  background: #181818;
+  border: 1px solid #282828;
+  border-radius: 18px;
+  padding: 24px;
+  min-width: 0;
+}
+.installer label {
+  font-size: 14px;
+  color: #ccc;
+}
+.installer select {
+  display: block;
+  width: 100%;
+  font: 500 16px Inter;
+  color: #eee;
+  background: #242424;
+  border: 1px solid #414141;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 8px 0 20px;
+}
+.installer p {
+  overflow-wrap: anywhere;
+}
+.installer .btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  height: auto;
+  padding: 12px;
+}
+.tag svg{width:16px;height:16px;flex:none}

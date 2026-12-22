@@ -1,3 +1,16 @@
+import { copyFileSync } from "node:fs";
+import { join } from "node:path";
+// A Vercel project rooted at landing/ skips the repository packaging script.
+for (const name of [
+  "SkillLens.zip",
+  "SkillLens-Firefox.zip",
+  "SkillLens-Safari.zip",
+]) {
+  copyFileSync(
+    join(process.cwd(), "..", "release", name),
+    join(process.cwd(), "public", name),
+  );
+}
 import type { NextConfig } from "next";
 const config: NextConfig = {
   poweredByHeader: false,

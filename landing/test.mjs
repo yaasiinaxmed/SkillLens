@@ -67,15 +67,26 @@ try {
   await page.locator("summary").first().click();
   assert((await page.locator("details").first().getAttribute("open")) !== null);
   console.log("faq passed");
-  const [dl] = await Promise.all([
-    page.waitForEvent("download"),
-    page.locator("[download]").click(),
-  ]);
-  assert.equal(dl.suggestedFilename(), "SkillLens.zip");
-  assert.deepEqual(
-    await readFile(await dl.path()),
-    await readFile("../SkillLens.zip"),
-  );
+  for (const [browserName, file] of [
+    ["Chrome", "SkillLens.zip"],
+    ["Edge", "SkillLens.zip"],
+    ["Brave", "SkillLens.zip"],
+    ["Firefox", "SkillLens-Firefox.zip"],
+    ["Safari", "SkillLens-Safari.zip"],
+  ]) {
+    await page.locator("#browser").selectOption({ label: browserName });
+    await page.locator('[download][href="/' + file + '"]').waitFor();
+    const [dl] = await Promise.all([
+      page.waitForEvent("download"),
+      page.locator("[download]").click(),
+    ]);
+    assert.equal(dl.suggestedFilename(), file);
+    assert.deepEqual(
+      await readFile(await dl.path()),
+      await readFile("../release/" + file),
+    );
+  }
+  assert(await page.locator('link[rel="icon"]').count());
   const res = await fetch(url);
   assert.equal(res.headers.get("x-frame-options"), "DENY");
   assert(!res.headers.has("x-powered-by"));
